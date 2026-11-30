@@ -1,0 +1,454 @@
+<!-- <p>category-filters works!</p> -->
+
+<ng-container>
+    @if(mobilesec){
+      
+ <ul class="nav nav-tabs">
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobilebrands" role="button" aria-expanded="false">Brands</a>
+    <ul class="dropdown-menu">
+      
+      @for(mobile of mobilephones;track $index){
+        <li><a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobilebrands', mobile.brand]">{{mobile.brand}}</a></li>
+      } 
+  
+    </ul>
+  </li>
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobileprices" role="button" aria-expanded="false">Price Range</a>
+    <ul class="dropdown-menu">
+      
+      @for(mobile of mobilephones;track $index){
+       <li><a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobileprices', mobile.price]">{{mobile.price}}</a></li>
+      } 
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobilerams" role="button" aria-expanded="false">RAM</a>
+    <ul class="dropdown-menu">
+      @for(mobile of mobilephones;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobileram',mobile.ram]">{{mobile.ram}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobilestorages" role="button" aria-expanded="false">STORAGE</a>
+    <ul class="dropdown-menu">
+      @for(mobile of mobilephones;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobilestorage',mobile.storage]">{{mobile.storage}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobilenetworks" role="button" aria-expanded="false">NETWORK</a>
+    <ul class="dropdown-menu">
+      @for(mobile of mobilephones;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobilenetwork',mobile.network]">{{mobile.network}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobilebatteries" role="button" aria-expanded="false">BATTERY</a>
+    <ul class="dropdown-menu">
+      @for(mobile of mobilephones;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobilebattery',mobile.battery]">{{mobile.battery}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/mobile-page/mobile-filters/mobileratings" role="button" aria-expanded="false">RATING</a>
+    <ul class="dropdown-menu">
+      @for(mobile of mobilephones;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['mobile-filters/mobilerating',mobile.rating]">{{mobile.rating}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+</ul>
+
+}
+
+
+</ng-container>
+
+
+<!-- ---------------- laptops ------------------------- -->
+
+
+@if(laptopimg){
+  <img src="data:image/jpeg;base64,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" class="img-fluid" height="100px" width="100%" alt="...">
+}
+
+<ng-container>
+
+<!-- SHOW NAVBAR -->
+@if(laptopsec){
+<ul class="nav nav-tabs">
+ <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptopbrands" role="button" aria-expanded="false">Brands</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of laptops;track $index){
+        <li><a class="dropdown-item text-center" [routerLink]="['laptopbrands', link.brand]">{{link.brand}}</a></li>
+      } 
+  
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptopprices" role="button" aria-expanded="false">Price Range</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of laptops;track $index){
+       <li><a class="dropdown-item text-center" [routerLink]="['laptopprices', link.price]">{{link.price}}</a></li>
+      } 
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptoprams" role="button" aria-expanded="false">RAM</a>
+    <ul class="dropdown-menu">
+      @for(link of laptops;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['laptoprams',link.ram]">{{link.ram}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptopstorages" role="button" aria-expanded="false">STORAGE</a>
+    <ul class="dropdown-menu">
+      @for(link of laptops;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['laptopstorages',link.storage]">{{link.storage}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptopnetworks" role="button" aria-expanded="false">NETWORK</a>
+    <ul class="dropdown-menu">
+      @for(link of laptops;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['laptopnetworks',link.network]">{{link.network}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/laptop-page/laptopbatteries" role="button" aria-expanded="false">BATTERY</a>
+    <ul class="dropdown-menu">
+      @for(link of laptops;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['laptopbatteries',link.battery]">{{link.battery}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"routerLink="/laptop-page/laptopratings" role="button" aria-expanded="false">RATING</a>
+    <ul class="dropdown-menu">
+      @for(link of laptops;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['laptopratings',link.rating]">{{link.rating}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+
+
+
+</ul>
+}
+
+
+<!-- --------------------- tvs ----------------------------- -->
+
+<ng-container>
+  @if(tvsec){
+  <ul class="nav nav-tabs">
+ <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/tv-page/tvbrands" role="button" aria-expanded="false">Brands</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of tvs;track $index){
+        <li><a class="dropdown-item text-center" [routerLink]="['tvbrands', link.brand]">{{link.brand}}</a></li>
+      } 
+  
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Price Range</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of tvs;track $index){
+       <li><a class="dropdown-item text-center" [routerLink]="['tvprices', link.price]">{{link.price}}</a></li>
+      } 
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/tv-page/tvrams" role="button" aria-expanded="false">RAM</a>
+    <ul class="dropdown-menu">
+      @for(link of tvs;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['tvrams',link.ram]">{{link.ram}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/tv-page/tvstorages" role="button" aria-expanded="false">STORAGE</a>
+    <ul class="dropdown-menu">
+      @for(link of tvs;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['tvstorages',link.storage]">{{link.storage}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/tv-page/tvnetworks" role="button" aria-expanded="false">NETWORK</a>
+    <ul class="dropdown-menu">
+      @for(link of tvs;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['tvnetworks',link.network]">{{link.network}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/tv-page/tvbatteries" role="button" aria-expanded="false">BATTERY</a>
+    <ul class="dropdown-menu">
+      @for(link of tvs;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['tvbatteries',link.battery]">{{link.battery}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"routerLink="/tv-page/tvratings" role="button" aria-expanded="false">RATING</a>
+    <ul class="dropdown-menu">
+      @for(link of tvs;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['tvratings',link.rating]">{{link.rating}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+
+
+
+</ul>
+}
+
+</ng-container>
+
+
+<!-- ---------------- watches ------------------ -->
+<ng-container>
+    @if(watchsec){
+       <ul class="nav nav-tabs">
+ <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchbrands" role="button" aria-expanded="false">Brands</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of watches;track $index){
+        <li><a class="dropdown-item text-center" [routerLink]="['watchbrands', link.brand]">{{link.brand}}</a></li>
+      } 
+  
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchprices" role="button" aria-expanded="false">Price Range</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of watches;track $index){
+       <li><a class="dropdown-item text-center" [routerLink]="['watchprices', link.price]">{{link.price}}</a></li>
+      } 
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchrams" role="button" aria-expanded="false">RAM</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchrams',link.ram]">{{link.ram}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchstorages" role="button" aria-expanded="false">STORAGE</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchstorages',link.storage]">{{link.storage}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchnetworks" role="button" aria-expanded="false">NETWORK</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchnetworks',link.network]">{{link.network}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchbatteries" role="button" aria-expanded="false">BATTERY</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchbatteries',link.battery]">{{link.battery}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"routerLink="/watch-page/watchratings" role="button" aria-expanded="false">RATING</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchratings',link.rating]">{{link.rating}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+
+
+
+</ul>
+    }
+</ng-container>
+
+<!-- ----------------- accessories ---------------- -->
+
+<ng-container>
+  @if(accsec){
+       <ul class="nav nav-tabs">
+ <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchbrands" role="button" aria-expanded="false">Brands</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of watches;track $index){
+        <li><a class="dropdown-item text-center" [routerLink]="['watchbrands', link.brand]">{{link.brand}}</a></li>
+      } 
+  
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchprices" role="button" aria-expanded="false">Price Range</a>
+    <ul class="dropdown-menu">
+      
+      @for(link of watches;track $index){
+       <li><a class="dropdown-item text-center" [routerLink]="['watchprices', link.price]">{{link.price}}</a></li>
+      } 
+    </ul>
+  </li>
+
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchrams" role="button" aria-expanded="false">RAM</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchrams',link.ram]">{{link.ram}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchstorages" role="button" aria-expanded="false">STORAGE</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchstorages',link.storage]">{{link.storage}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+   <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchnetworks" role="button" aria-expanded="false">NETWORK</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchnetworks',link.network]">{{link.network}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" routerLink="/watch-page/watchbatteries" role="button" aria-expanded="false">BATTERY</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchbatteries',link.battery]">{{link.battery}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+  
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown"routerLink="/watch-page/watchratings" role="button" aria-expanded="false">RATING</a>
+    <ul class="dropdown-menu">
+      @for(link of watches;track $index){
+      <li>
+        <a class="dropdown-item text-center" [routerLink]="['watchratings',link.rating]">{{link.rating}}</a>
+      </li>
+      }
+    </ul>
+  </li>
+
+
+
+
+</ul>
+  }
+
+
+<router-outlet></router-outlet>
+
+</ng-container>
+
+

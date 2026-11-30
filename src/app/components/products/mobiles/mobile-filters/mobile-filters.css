@@ -1,0 +1,440 @@
+
+ /* ==================================================
+                    CARD
+================================================== */
+
+
+.card{
+
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    border-radius:12px;
+    padding:15px;
+
+}
+
+.card img{
+
+    width:100%;
+    height:220px;
+
+}
+
+.card h5{
+
+    margin-top:10px;
+
+}
+
+.card p{
+
+    margin:3px 0;
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn-container{
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 1rem;
+
+    flex-wrap: wrap;
+}
+
+.btn-container button{
+
+    min-width: 120px;
+
+    padding: .55rem 1.3rem;
+
+    font-size: 1rem;
+}
+
+
+/* ===========================
+   Confirmation Popup Overlay
+=========================== */
+
+.popup{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    z-index: 9999;
+}
+
+/* ===========================
+   Popup Box
+=========================== */
+
+.popup-box{
+
+    background: #ffffff;
+
+    width: min(450px, 100%);
+    max-width: 450px;
+
+    border-radius: 12px;
+
+    padding: 1.8rem;
+
+    text-align: center;
+
+    color: #212529;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+
+    animation: popupAnimation .25s ease-in-out;
+}
+
+/* ===========================
+   Heading
+=========================== */
+
+.popup-box h4{
+
+    margin: 0;
+
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+
+    font-weight: 600;
+}
+
+/* ===========================
+   Description
+=========================== */
+
+.popup-box p{
+
+    margin: 1rem 0 1.8rem;
+
+    color: #6c757d;
+
+    font-size: clamp(.9rem, 1.6vw, 1rem);
+
+    line-height: 1.5;
+}
+
+
+
+/* ===========================
+   Animation
+=========================== */
+
+@keyframes popupAnimation{
+
+    from{
+
+        opacity: 0;
+        transform: scale(.85);
+
+    }
+
+    to{
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width:576px){
+
+    .popup{
+
+        padding: 15px;
+
+    }
+
+    .popup-box{
+
+        width:100%;
+
+        padding:1.4rem;
+
+    }
+
+    .popup-box h4{
+
+        font-size:1.15rem;
+
+    }
+
+    .popup-box p{
+
+        font-size:.95rem;
+
+    }
+
+    .btn-container{
+
+        flex-direction:column;
+
+        gap:.75rem;
+
+    }
+
+    .btn-container button{
+
+        width:100%;
+
+        min-width:unset;
+
+    }
+
+}
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (min-width:577px) and (max-width:991px){
+
+    .popup-box{
+
+        max-width:500px;
+
+    }
+
+}
+
+/* ===========================
+   Large Desktop
+=========================== */
+
+@media (min-width:1400px){
+
+    .popup-box{
+
+        max-width:500px;
+
+    }
+
+}
+
+
+
+
+/* ==================================================
+                ORDER POPUP
+================================================== */
+
+.order-popup{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:15px;
+
+    z-index:9999;
+
+}
+
+
+/* ==================================================
+                ORDER BOX
+================================================== */
+
+.orderpopup-box{
+
+    background:rgb(51,51,119);
+
+    color:white;
+
+    width:100%;
+
+    max-width:500px;
+
+    max-height:90vh;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+
+}
+
+.orderpopup-box h3{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.orderpopup-box input,
+.orderpopup-box select{
+
+    width:100%;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:6px;
+
+    padding:10px;
+
+    margin-top:5px;
+
+}
+
+.orderpopup-box p{
+
+    color:#ffd1d1;
+
+    margin-top:5px;
+
+}
+
+
+/* ==================================================
+                ORDER BUTTONS
+================================================== */
+
+.order-btns{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.order-btns button{
+
+    flex:1;
+
+}
+
+
+/* ==================================================
+                RESPONSIVE
+================================================== */
+
+@media (max-width:992px){
+
+.card img{
+
+height:200px;
+
+}
+
+}
+
+@media (max-width:768px){
+
+.card img{
+
+height:180px;
+
+}
+
+.orderpopup-box{
+
+max-width:95%;
+
+}
+
+}
+
+@media (max-width:576px){
+
+.btn-container{
+
+flex-direction:column;
+
+}
+
+.btn-container button{
+
+width:100%;
+
+}
+
+.order-btns{
+
+flex-direction:column;
+
+}
+
+.order-btns button{
+
+width:100%;
+
+}
+
+.card img{
+
+height:170px;
+
+}
+
+}
+
+@media (max-width:400px){
+
+.card{
+
+padding:10px;
+
+}
+
+.card img{
+
+height:150px;
+
+}
+
+.card h5{
+
+font-size:18px;
+
+}
+
+.card p{
+
+font-size:14px;
+
+}
+
+.orderpopup-box{
+
+padding:15px;
+
+}
+
+}

@@ -1,0 +1,124 @@
+<!-- <p>login works!</p> -->
+
+
+ <!-- <div class="justify-content-center mx-auto align-items-center" style="width: 28rem; min-height: 300px;">
+  <div class="card mt-5">
+    <div class="card-body">
+      <h5 class="card-title text-center mb-3">Login</h5>
+
+      <form class="form" #loginForm="ngForm" (ngSubmit)="formgroup(loginForm)">
+
+        <div class="mb-3">
+          <label for="inputEmail3" class="form-label">Email</label>
+
+          <input
+            type="email"
+            class="form-control"
+            id="inputEmail3"
+            name="uname"
+            ngModel
+            #uname="ngModel"
+            required>
+
+          @if((uname.touched || loginForm.submitted) && uname.errors?.['required']){
+            <p class="err-msg">*Email is required</p>
+          }
+
+        </div>
+
+        <div class="mb-3">
+          <label for="inputPassword3" class="form-label">Password</label>
+
+          <input
+            type="password"
+            class="form-control"
+            id="inputPassword3"
+            name="password"
+            ngModel
+            #password="ngModel"
+            required>
+
+          @if((password.touched || loginForm.submitted) && password.errors?.['required']){
+            <p class="err-msg">*Password is required</p>
+          }
+
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary mb-3 mt-3">
+            Login
+          </button>
+        </div>
+
+        <p>
+          Don't have an account?
+          <a routerLink="/signup" class="link-underline-light">Signup</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div> -->
+
+
+<!-- ------------------------------------------- -->
+
+
+<div class="justify-content-center mx-auto align-items-center" style="width: 28rem; min-height: 300px;">
+  <div class="card mt-5">
+    <div class="card-body">
+      <h5 class="card-title text-center mb-3">Login</h5>
+
+      <form class="form" [formGroup]="fgroup"  (ngSubmit)="show()">
+
+        <div class="mb-3">
+          <label for="inputEmail3" class="form-label">Email</label>
+
+          <input
+            type="email"
+            class="form-control"
+            id="inputEmail3"
+            formControlName="email"
+            >
+
+          @if(fgroup.get('email')?.touched && fgroup.get('email')?.hasError('required')){
+            <p class="err-msg">*Email is required</p>
+          }
+
+           
+
+        </div>
+
+        <div class="mb-3">
+          <label for="inputPassword3" class="form-label">Password</label>
+
+          <input
+            type="password"
+            class="form-control"
+            id="inputPassword3"
+            name="password"
+            formControlName = "password"
+            >
+
+          @if(fgroup.get('password')?.touched && fgroup.get('password')?.hasError('required')){
+            <p class="err-msg">*Password is required</p>
+          }
+
+
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary mb-3 mt-3">
+            Login
+          </button>
+        </div>
+
+        <p>
+          Don't have an account?
+          <a routerLink="/signup" class="link-underline-light">Signup</a>
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>

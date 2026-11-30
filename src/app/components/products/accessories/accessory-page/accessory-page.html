@@ -1,0 +1,91 @@
+<!-- <p>accessory-page works!</p> -->
+
+<app-header></app-header>
+
+<!-- <app-category-filters [accsec]="accessories"></app-category-filters> -->
+
+
+<div class="accessories-page">
+
+  <!-- Page Header -->
+
+  <div class="page-header">
+
+    <span class="subtitle">
+      EXPLORE OUR COLLECTION
+    </span>
+
+    <h1>
+      Accessories
+    </h1>
+
+    <p>
+      Discover the perfect accessories to enhance your everyday technology.
+    </p>
+
+  </div>
+
+
+  <!-- Accessories -->
+
+  <div class="accessory-grid">
+
+    @for (accessory of accessories; track accessory.id) {
+
+      <div class="accessory-card" [routerLink]="['/accessoryfilters',accessory.name]">
+
+        <!-- Image -->
+
+        <div class="accessory-image">
+
+          <img
+            [src]="accessory.image"
+            [alt]="accessory.name"
+          >
+
+        </div>
+
+
+        <!-- Content -->
+
+        <div class="accessory-content">
+
+          <span class="category-number">
+            0{{ accessory.id }}
+          </span>
+
+          <h2>
+            {{ accessory.name }}
+          </h2>
+
+          <p>
+            {{ accessory.description }}
+          </p>
+
+
+          <!-- Button -->
+
+          <button class="explore-btn">
+            Explore Collection
+            <span>→</span>
+
+          </button>
+
+          
+
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+
+
+
+
+<app-footer></app-footer>

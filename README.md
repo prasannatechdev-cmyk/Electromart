@@ -1,3 +1,4 @@
+
 # ElectroMart
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
@@ -57,3 +58,121 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+
+
+
+## Project Structure
+
+src/
+│
+├── app/
+│   │
+│   ├── components/                          ← Folder
+│   │   │
+│   │   ├── home/                            ← Component
+│   │   ├── header/                          ← Component
+│   │   ├── footer/                          ← Component
+│   │   ├── login/                           ← Component
+│   │   ├── signup/                          ← Component
+│   │   ├── category-filters/                ← Component (Previously MainSection)
+│   │   ├── cart/                            ← Component
+│   │   ├── orders/                          ← Component
+│   │   │
+│   │   └── products/                        ← Folder
+│   │       │
+│   │       ├── mobiles/                     ← Folder
+│   │       │   ├── mobile-page/             ← Component
+│   │       │   └── mobile-filters/          ← Component
+│   │       │
+│   │       ├── laptops/                     ← Folder
+│   │       │   ├── laptop-page/             ← Component
+│   │       │   └── laptop-filters/          ← Component
+│   │       │
+│   │       ├── tvs/                         ← Folder
+│   │       │   ├── tv-page/                 ← Component
+│   │       │   └── tv-filters/              ← Component
+│   │       │
+│   │       ├── headphones/                  ← Folder
+│   │       │   ├── headphone-page/          ← Component
+│   │       │   └── headphone-filters/       ← Component
+│   │       │
+│   │       ├── smartwatches/                ← Folder
+│   │       │   ├── smartwatch-page/         ← Component
+│   │       │   └── smartwatch-filters/      ← Component
+│   │       │
+│   │       ├── cameras/                     ← Folder
+│   │       │   ├── camera-page/             ← Component
+│   │       │   └── camera-filters/          ← Component
+│   │       │
+│   │       └── accessories/                 ← Folder
+│   │           ├── accessory-page/          ← Component
+│   │           └── accessory-filters/       ← Component
+│   │
+│   ├── services/                            ← Folder
+│   │   ├── auth.service.ts
+│   │   ├── product.service.ts
+│   │   ├── cart.service.ts
+│   │   ├── order.service.ts
+│   │   ├── mobile.service.ts
+│   │   ├── laptop.service.ts
+│   │   ├── tv.service.ts
+│   │   ├── headphone.service.ts
+│   │   ├── smartwatch.service.ts
+│   │   ├── camera.service.ts
+│   │   └── accessory.service.ts
+│   │
+│   ├── app.routes.ts
+│   ├── app.config.ts
+│   ├── app.ts
+│   ├── app.html
+│   └── app.css
+│
+├── assets/                                  ← Folder
+│   │
+│   ├── images/
+│   │   ├── banners/
+│   │   ├── mobiles/
+│   │   ├── laptops/
+│   │   ├── tvs/
+│   │   ├── headphones/
+│   │   ├── smartwatches/
+│   │   ├── cameras/
+│   │   ├── accessories/
+│   │   ├── logos/
+│   │   └── icons/
+│   │
+│   └── data/
+│       ├── mobiles.json
+│       ├── laptops.json
+│       ├── tvs.json
+│       ├── headphones.json
+│       ├── smartwatches.json
+│       ├── cameras.json
+│       ├── accessories.json
+│       └── products.json
+│
+├── styles.css
+├── index.html
+└── main.ts
+
+
+
+<!-- 
+app.route.ts  ...
+header
+footer(new)
+home
+login
+signup
+mobiles
+laptops  
+tvs
+watches
+--- done ---
+next?
+
+
+-->

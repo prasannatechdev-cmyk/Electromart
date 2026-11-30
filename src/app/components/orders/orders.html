@@ -1,0 +1,167 @@
+<!-- <p>orders works!</p> -->
+
+
+
+<div class="order-page d-flex flex-column no-print">   <!-- ✅ ADDED -->
+
+
+<app-header></app-header>
+
+
+<div class="container mt-4 mb-4 flex-grow-1">
+
+    @if(orderitems.length === 0){
+    <h2 class="text-center text-danger">No Orders</h2>
+  }
+
+
+  @if(orderitems.length > 0){
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+      @for(order of orderitems; track order.name; let i = $index){
+        <div class="col">
+          <div class="card p-2">
+
+            <img [src]="order.image" height="200px" width="100%">
+
+            @if(order.name){
+              <h5>{{order.name}}</h5>
+            }
+            @if(order.brand){
+              <p>Brand: {{order.brand}}</p>
+            }
+            @if(order.price){
+              <p>Price: ₹{{order.price}}</p>
+            }
+            @if(order.ram){
+              <p>Ram: {{order.ram}}</p>
+            }
+            @if(order.storage){
+              <p>Storage: {{order.storage}}</p>
+            }
+            @if(order.network){
+              <p>Network: {{order.network}}</p>
+            }
+            @if(order.battery){
+              <p>Battery: {{order.battery}}</p>
+            }
+            @if(order.type){
+              <p>Type: {{order.type}}</p>
+            }            
+
+            <p style="text-align:end">{{order.rating}}⭐</p>
+
+            <div class="d-flex justify-content-between">
+              <!-- <button class="btn btn-success" >View order details</button>
+              <button class="btn btn-danger" (click)="deleteorder(i)">Delete order</button> -->
+
+              <button
+  class="btn btn-success"
+  (click)="viewDetails(order)">
+
+    View order details
+
+  </button>
+
+  <button
+  class="btn btn-danger"
+  (click)="deleteorder(i)">
+
+    Delete order
+
+  </button>
+
+
+  
+
+            </div>
+
+          </div>
+        </div>
+      }
+
+    </div>
+  } 
+</div>
+
+
+
+
+
+<app-footer></app-footer>
+</div>
+
+
+
+
+@if(showDetails){
+
+<div class="popup">
+
+  <div class="popup-box position-relative">
+        <h4 class="text-center">ORDER SUMMARY</h4>   
+        <hr>
+    <!-- Close button -->
+      <button
+        class="btn btn-danger position-absolute top-0 end-0 m-2"
+        (click)="closedetails()">
+        X
+      </button>
+
+    <h3 class="text-center">Product Details</h3>
+    @if(selectedOrder.name){
+      <p><b>Product:</b> {{selectedOrder.name}}</p>
+    }
+    @if(selectedOrder.brand){
+      <p><b>Brand:</b> {{selectedOrder.brand}}</p>
+    }    
+    @if(selectedOrder.price){
+      <p><b>Price:</b> ₹{{selectedOrder.price}}</p>
+    }
+
+    @if(selectedOrder.ram){
+      <p><b>RAM:</b> {{selectedOrder.ram}}</p>
+    }
+    @if(selectedOrder.storage){
+      <p><b>Storage:</b> {{selectedOrder.storage}}</p> 
+    }
+    @if(selectedOrder.network){
+      <p><b>Network:</b> {{selectedOrder.network}}</p>
+    }
+    @if(selectedOrder.battery){
+      <p><b>Battery:</b> {{selectedOrder.battery}}</p>
+    }
+    @if(selectedOrder.type){
+      <p><b>Type:</b> {{selectedOrder.type}}</p>
+    }
+    
+    <hr>
+    <h4 class="text-center">Delivery Address</h4> 
+    <p><b>Name:</b> {{selectedOrder.customerName}}</p>
+
+    <p><b>Phone:</b> {{selectedOrder.phone}}</p>
+
+    <p><b>Address:</b> {{selectedOrder.address}}</p>
+
+    <p><b>Payment:</b> {{selectedOrder.payment}}</p>
+
+        <!--  <button class="btn btn-primary" (click)="print()">print</button>
+              <button
+              class="btn btn-secondary"
+              (click)="closedetails()">
+                Close
+              </button> 
+        -->
+
+    <div class="d-flex justify-content-center no-print">
+      <button class="btn btn-primary" (click)="print()">
+        Print
+      </button>
+    </div>
+
+  </div>
+
+</div>
+
+}

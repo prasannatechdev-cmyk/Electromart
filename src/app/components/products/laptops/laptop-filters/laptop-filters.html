@@ -1,0 +1,133 @@
+<!-- <p>laptop-filters works!</p> -->
+
+
+<div class="container-fluid bg-secondary py-4">
+  <div class="container mt-4 mb-4">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      @for (laptop of filteredLaptops; track laptop.id) {
+        <div class="col">
+          <div class="card p-2">
+            <img [src]="laptop.image" alt="" height="200px" width="100%" />
+            <h5>{{ laptop.name }}</h5>
+            <p>Brand: {{ laptop.brand }}</p>
+            <p>Price: ₹{{ laptop.price }}</p>
+            <p>Ram: {{ laptop.ram }}</p>
+            <p>Storage: {{ laptop.storage }}</p>
+            <p>Network: {{ laptop.network }}</p>
+            <p>Battery: {{ laptop.battery }}</p>
+            <p style="text-align: end">{{ laptop.rating }}⭐</p>
+
+            <div class="btn-container">
+              <button class="btn btn-success" (click)="buynow(laptop)">Buy now</button>
+              <button class="btn btn-success" (click)="addtocart(laptop)">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- ========================= order =======================================  -->
+
+@if (showOrderForm) {
+  <div class="order-popup">
+    <div class="orderpopup-box">
+      <h3>Order Form</h3>
+
+      <form class="form" #orderform="ngForm" (ngSubmit)="confirmOrder(orderform)">
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Name"
+            [(ngModel)]="customer.name"
+            name="username"
+            ngModel
+            #username="ngModel"
+            required
+          />
+
+          @if (username.touched && username.errors?.['required']) {
+            <p>*please enter username</p>
+          }
+        </div>
+
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Phone Number"
+            [(ngModel)]="customer.phone"
+            name="phone"
+            ngModel
+            #phone="ngModel"
+            required
+          />
+
+          @if (phone.touched && phone.errors?.['required']) {
+            <p>*please enter phone number</p>
+          }
+        </div>
+
+        <div class="mb-2">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Enter Address"
+            [(ngModel)]="customer.address"
+            name="address"
+            ngModel
+            #address="ngModel"
+            required
+          />
+
+          @if (address.touched && address.errors?.['required']) {
+            <p>*please enter address</p>
+          }
+        </div>
+
+        <div class="mb-2">
+          <select
+            class="form-control"
+            [(ngModel)]="customer.payment"
+            name="payment"
+            ngModel
+            #payment="ngModel"
+            required
+          >
+            <option value="">Select Payment</option>
+
+            <option>UPI</option>
+            <option>Card</option>
+            <option>Cash On Delivery</option>
+          </select>
+
+          @if (payment.touched && payment.errors?.['required']) {
+            <p>*please select mode of payment</p>
+          }
+        </div>
+
+        <div class="btn-container">
+          <button class="btn btn-success">Confirm Order</button>
+
+          <button class="btn btn-danger" (click)="showOrderForm = false">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}
+
+@if (showPopup) {
+  <div class="popup">
+    <div class="popup-box">
+      <h4>Are you sure you want to add this item to the cart?</h4>
+
+      <div class="btn-container">
+        <button class="btn btn-success" (click)="confirmAdd()">OK</button>
+
+        <button class="btn btn-danger" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </div>
+  </div>
+}

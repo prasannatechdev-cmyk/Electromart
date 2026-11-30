@@ -1,0 +1,458 @@
+<!-- <p>accessory-filters works!</p> -->
+
+
+<app-header></app-header>
+
+<!-- <app-category-filters [accsec]="accessories"></app-category-filters> -->
+
+<!-- <div class="accessories-page"> -->
+
+  <!-- Page Header -->
+
+  <!-- <div class="page-header">
+
+    <span class="subtitle">
+      EXPLORE OUR COLLECTION
+    </span>
+
+    <h1>
+      Accessories
+    </h1>
+
+    <p>
+      Discover the perfect accessories to enhance your everyday technology.
+    </p>
+
+  </div> -->
+
+
+  <!-- Accessories -->
+
+  <!-- <div class="accessory-grid">
+
+    @for (accessory of accessories; track accessory.id) {
+
+      <div class="accessory-card" routerLink="{{accessory.link}}"> -->
+
+        <!-- Image -->
+
+        <!-- <div class="accessory-image">
+
+          <img
+            [src]="accessory.image"
+            [alt]="accessory.name"
+          >
+
+        </div> -->
+
+
+        <!-- Content -->
+
+        <!-- <div class="accessory-content">
+
+          <span class="category-number">
+            0{{ accessory.id }}
+          </span>
+
+          <h2>
+            {{ accessory.name }}
+          </h2>
+
+          <p>
+            {{ accessory.description }}
+          </p>
+ -->
+
+          <!-- Button -->
+
+          <!-- <button class="explore-btn">
+            Explore Collection
+            <span>→</span>
+
+          </button>
+
+          
+
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div> -->
+
+
+
+
+
+<div class="products-page">
+
+
+  <!-- =========================
+       PAGE HEADER
+  ========================== -->
+
+  <div class="page-header">
+
+    <span class="subtitle">
+      ACCESSORIES
+    </span>
+
+    <h1>
+      {{ accessoryName }}
+    </h1>
+
+    <p>
+      Explore our collection of {{ accessoryName | lowercase }}
+    </p>
+
+  </div>
+
+
+
+  <!-- =========================
+       CATEGORY NAVBAR
+  ========================== -->
+
+  <nav class="filter-navbar">
+
+    <button
+      [class.active]="activeFilter === 'All'"
+      (click)="selectFilter('All')"
+    >
+      All
+    </button>
+
+
+    <button
+      [class.active]="activeFilter === 'Brands'"
+      (click)="selectFilter('Brands')"
+    >
+      Brands
+    </button>
+
+
+    <button
+      [class.active]="activeFilter === 'Price'"
+      (click)="selectFilter('Price')"
+    >
+      Price
+    </button>
+
+
+    <button
+      [class.active]="activeFilter === 'Type'"
+      (click)="selectFilter('Type')"
+    >
+      Type
+    </button>
+
+
+    <button
+      [class.active]="activeFilter === 'Rating'"
+      (click)="selectFilter('Rating')"
+    >
+      Rating
+    </button>
+
+  </nav>
+
+
+
+  <!-- =========================
+       FILTER OPTIONS
+  ========================== -->
+
+  @if (filterOptions.length > 0) {
+
+    <div class="filter-options">
+
+      @for (
+        option of filterOptions;
+        track option
+      ) {
+
+        <button
+          (click)="selectOption(option)"
+        >
+
+          {{ option }}
+
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+
+
+  <!-- =========================
+       PRODUCT COUNT
+  ========================== -->
+
+  <div class="products-header-row">
+
+    <span>
+      {{ displayedProducts.length }}
+      Products
+    </span>
+
+  </div>
+
+
+
+  <!-- =========================
+       PRODUCTS
+  ========================== -->
+
+  <div class="product-grid">
+
+    @for (
+      product of displayedProducts;
+      track product.id
+    ) {
+
+      <div class="product-card">
+
+
+        <!-- IMAGE -->
+
+        <div class="product-image">
+
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+          >
+
+        </div>
+
+
+        <!-- DETAILS -->
+
+        <div class="product-info">
+
+          <span class="brand">
+            {{ product.brand }}
+          </span>
+
+
+          <h2>
+            {{ product.name }}
+          </h2>
+
+
+          <div class="rating">
+            ⭐ {{ product.rating }}
+          </div>
+
+
+          <span class="type">
+            {{ product.type }}
+          </span>
+
+
+          <div class="price">
+            ₹{{ product.price }}
+          </div>
+
+
+          <!-- BUTTONS -->
+
+          <div class="card-buttons">
+
+            <button
+              class="buy-btn"
+              (click)="buynow(product)"
+            >
+              Buy Now
+            </button>
+
+
+            <button
+              class="cart-btn"
+              (click)="addtocart(product)"
+            >
+              Add to Cart
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+
+  <!-- NO PRODUCTS -->
+
+  @if (displayedProducts.length === 0) {
+
+    <div class="no-products">
+
+      <h2>
+        No products found
+      </h2>
+
+      <p>
+        Try another filter.
+      </p>
+
+    </div>
+
+  }
+
+</div>
+
+
+
+
+
+ <!-- ========================= order =======================================  -->
+
+
+@if(showOrderForm){
+
+<div class="order-popup">
+
+  <div class="orderpopup-box">
+
+    <h3>Order Form</h3>
+
+    <form class="form" #orderform="ngForm" (ngSubmit)="confirmOrder(orderform)">
+
+      <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Name"
+    [(ngModel)]="customer.name" name="username" ngModel #username="ngModel" required>
+
+
+  @if(username.touched && username.errors?.['required']){
+    <p>*please enter username</p>
+  }
+</div>
+
+ <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Phone Number"
+    [(ngModel)]="customer.phone" name="phone" ngModel #phone="ngModel" required>
+
+
+  @if(phone.touched && phone.errors?.['required']){
+    <p>*please enter phone number</p>
+  }
+</div>
+
+ <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Address"
+    [(ngModel)]="customer.address" name="address" ngModel #address="ngModel" required>
+
+
+  @if(address.touched && address.errors?.['required']){
+    <p>*please enter address</p>
+  }
+</div>
+
+ <div class="mb-2">
+    <select
+    class="form-control"
+    [(ngModel)]="customer.payment" name="payment" ngModel #payment="ngModel" required>
+
+      <option value="">
+        Select Payment
+      </option>
+
+      <option>UPI</option>
+      <option>Card</option>
+      <option>Cash On Delivery</option>
+
+    </select>
+
+
+  @if(payment.touched && payment.errors?.['required']){
+    <p>*please select mode of payment</p>
+  }
+</div>
+
+            <div class="btn-container">
+
+    <button
+    class="btn btn-success">
+
+      Confirm Order
+
+    </button>
+
+    <button
+    class="btn btn-danger"
+    (click)="showOrderForm=false">
+
+      Cancel
+
+    </button>
+
+</div>
+
+    </form>
+
+  </div>
+
+</div>
+
+}
+
+
+
+
+
+@if(showPopup){
+
+<div class="popup">
+
+    <div class="popup-box">
+
+        <h4>Are you sure you want to add this item to the cart?</h4>
+
+        <div class="btn-container">
+
+            <button
+                class="btn btn-success"
+                (click)="confirmAdd()">
+                OK
+            </button>
+
+            <button
+                class="btn btn-danger"
+                (click)="cancelAdd()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+}
+
+
+
+
+<app-footer></app-footer>

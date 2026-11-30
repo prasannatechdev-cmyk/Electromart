@@ -1,0 +1,181 @@
+<!-- <p>cart works!</p> -->
+
+
+<div class="cart-page d-flex flex-column">   <!-- ✅ ADDED -->
+
+<app-header></app-header>
+
+
+<div class="container mt-4 mb-4 flex-grow-1">
+
+   @if(cartItems.length === 0){
+    <h2 class="text-center text-danger">Your Cart is Empty</h2>
+  }
+
+ @if(cartItems.length > 0){
+
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+
+    @for(item of cartItems; track item.name; let i = $index){
+      <div class="col">
+        <div class="card p-2">
+
+          <img [src]="item.image" height="200px" width="100%">
+
+          <h5>{{item.name}}</h5>
+          <p>Brand: {{item.brand}}</p>
+          <p>Price: ₹{{item.price}}</p>
+          <!-- <p>Ram: {{item.ram}}</p>
+          <p>Storage: {{item.storage}}</p>
+          <p>Network: {{item.network}}</p>
+          <p>Battery: {{item.battery}}</p> -->
+
+          @if(item.ram){
+            <p>Ram: {{item.ram}}</p>
+          }
+
+          @if(item.storage){
+            <p>Storage: {{item.storage}}</p>
+          }
+
+          @if(item.network){
+            <p>Network: {{item.network}}</p>
+          }
+
+          @if(item.battery){
+            <p>Battery: {{item.battery}}</p>
+          }
+
+          @if(item.type){
+            <p>Type: {{item.type}}</p>
+          }
+
+          <p style="text-align:end">{{item.rating}}⭐</p>
+
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-success" (click)="buynow(item)">Buy Now</button>
+            <button class="btn btn-danger" (click)="deleteItem(i)">Delete</button>
+          </div>
+
+        </div>
+      </div>
+    }
+
+  </div>}
+</div>
+
+ 
+<!-- ========================= order =======================================  -->
+
+
+@if(showOrderForm){
+
+<div class="order-popup">
+
+  <div class="orderpopup-box">
+
+    <h3>Order Form</h3>
+
+    <form class="form" #orderform="ngForm" (ngSubmit)="confirmOrder(orderform)">
+
+      <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Name"
+    [(ngModel)]="customer.name" name="username" ngModel #username="ngModel" required>
+
+
+  @if(username.touched && username.errors?.['required']){
+    <p>*please enter username</p>
+  }
+</div>
+
+ <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Phone Number"
+    [(ngModel)]="customer.phone" name="phone" ngModel #phone="ngModel" required>
+
+
+  @if(phone.touched && phone.errors?.['required']){
+    <p>*please enter phone number</p>
+  }
+</div>
+
+ <div class="mb-2">
+
+    <input
+    type="text"
+    class="form-control"
+    placeholder="Enter Address"
+    [(ngModel)]="customer.address" name="address" ngModel #address="ngModel" required>
+
+
+  @if(address.touched && address.errors?.['required']){
+    <p>*please enter address</p>
+  }
+</div>
+
+ <div class="mb-2">
+    <select
+    class="form-control"
+    [(ngModel)]="customer.payment" name="payment" ngModel #payment="ngModel" required>
+
+      <option value="">
+        Select Payment
+      </option>
+
+      <option>UPI</option>
+      <option>Card</option>
+      <option>Cash On Delivery</option>
+
+    </select>
+
+
+  @if(payment.touched && payment.errors?.['required']){
+    <p>*please select mode of payment</p>
+  }
+</div>
+
+            <div class="btn-container">
+
+    <button
+    class="btn btn-success">
+
+      Confirm Order
+
+    </button>
+
+    <button
+    class="btn btn-danger"
+    (click)="showOrderForm=false">
+
+      Cancel
+
+    </button>
+
+</div>
+
+    </form>
+
+  </div>
+
+</div>
+
+}
+
+
+
+
+
+
+
+
+
+
+<app-footer></app-footer>
+</div>

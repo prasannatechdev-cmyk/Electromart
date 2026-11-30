@@ -1,0 +1,62 @@
+/* responsive carousel */
+/* Common card style */
+.card {
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Caption overlay */
+.caption {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  padding: 10px;
+}
+
+/* Desktop image */
+.desktop-img {
+  height: 300px;
+  object-fit: cover;
+}
+
+/* Mobile image */
+.mobile-img {
+  height: 300px;
+  object-fit: cover;
+}
+/* -------------- */
+
+
+/* -----------------------------     */
+
+
+/* 🔥 EXTRA SMALL WIDTH FIX (181px) */
+@media (min-width:0) and (max-width: 575px) {
+
+  /* .carousel {
+    padding: 0 !important;  */
+      /* remove side padding */
+  /* } */
+
+  /* .small-img {
+    height: 120px;
+  } */
+  .marg{
+    margin-top: 20px;
+  }
+
+}
+
+@media (min-width:992px) and (max-width: 1200px) 
+{
+
+ .bg {
+    margin: 0;
+    padding-bottom: 60px; /* same height as footer */
+  }
+
+
+}
